@@ -1,0 +1,9 @@
+.DS_Store
+.env
+/node_modules/
+/.react-router/
+/build/
+# Contact form submissions: personal data, never commit
+/data/
+# Claude Code settings for this computer only
+/.claude/settings.local.json
