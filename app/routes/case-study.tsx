@@ -4,7 +4,7 @@ import { projects } from "~/content";
 import { pageMeta } from "~/lib/meta";
 import { StartProject } from "~/sections";
 
-export function loader({ params }: Route.LoaderArgs) {
+export function clientLoader({ params }: Route.ClientLoaderArgs) {
   const project = projects.find((p) => p.slug === params.slug);
   if (!project) throw data(null, { status: 404 });
   return project;

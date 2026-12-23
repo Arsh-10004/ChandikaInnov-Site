@@ -1,0 +1,1 @@
+import{D as e,u as t}from"./utils-B0n6XoUz.js";var n={about:`/about-us`,contact:`/contacts`,"what-we-do":`/services`,erp:`/services/erp-crm-modernization`,"custom-software-development":`/services/custom-software-development`};function r({params:r}){let i=n[r[`*`].replace(/\/$/,``)];if(i)return e(i);throw t(null,{status:404})}export{r as clientLoader};

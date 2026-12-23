@@ -12,15 +12,16 @@ const moved: Record<string, string> = {
   "salesforce-crm-solutions": "salesforce-crm-customizations",
 };
 
-export function loader({ params }: Route.LoaderArgs) {
-  if (moved[params.slug]) throw redirect(`/services/${moved[params.slug]}`, 301);
+function find(params: { slug: string }) {
+  if (moved[params.slug]) throw redirect(`/services/${moved[params.slug]}`);
   const service = services.find((s) => s.slug === params.slug);
   if (!service) throw data(null, { status: 404 });
   return service;
 }
 
-// The browser already has every service, so moving between them needs no request.
-export const clientLoader = ({ params, serverLoader }: Route.ClientLoaderArgs) => services.find((s) => s.slug === params.slug) ?? serverLoader();
+// Once while the pages are written out, and again in the browser when moving between them.
+export const loader = ({ params }: Route.LoaderArgs) => find(params);
+export const clientLoader = ({ params }: Route.ClientLoaderArgs) => find(params);
 
 // Ticking a part only changes the address, not the service.
 export const shouldRevalidate = ({ currentUrl, nextUrl, defaultShouldRevalidate }: ShouldRevalidateFunctionArgs) =>

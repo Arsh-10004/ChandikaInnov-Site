@@ -10,9 +10,9 @@ const moved: Record<string, string> = {
   "custom-software-development": "/services/custom-software-development",
 };
 
-export function loader({ params }: Route.LoaderArgs) {
+export function clientLoader({ params }: Route.ClientLoaderArgs) {
   const target = moved[params["*"].replace(/\/$/, "")];
-  if (target) return redirect(target, 301);
+  if (target) return redirect(target);
   throw data(null, { status: 404 });
 }
 

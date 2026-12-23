@@ -1,0 +1,1 @@
+import{u as e}from"./utils-B0n6XoUz.js";import{r as t}from"./content-1zo-mSAs.js";function n({params:n}){let r=t.find(e=>e.slug===n.slug);if(!r)throw e(null,{status:404});return r}export{n as clientLoader};

@@ -1,13 +1,13 @@
 # Chandika Innov website
 
-React 19 and React Router 8 (server-rendered), TypeScript and Three.js. One Node process serves the pages and handles the contact form.
+React 19 and React Router 8, TypeScript and Three.js. This is the `static` branch: a preview without a server, for GitHub Pages. Its contact form checks what is typed but does not send it. The full site, with a working form, is on `main`.
 
 ```sh
 npm install
-npm run dev        # http://localhost:5173
+npm run dev        # http://localhost:5173/ChandikaInnov-Site/
 npm test           # contact form validation
 npm run typecheck
-npm run build && npm start   # production build, http://localhost:3000 (set PORT to change)
+npm run build      # writes the finished site to docs/
 ```
 
 ## Where things are
@@ -43,10 +43,12 @@ The laptop, clipboard, stapler, pen and studio light come from Poly Haven (CC0, 
 
 ## Contact form
 
-Each enquiry is added as one JSON line to `data/enquiries.jsonl`. The folder is git-ignored because it holds personal data. No email is sent yet.
+It says that nothing was sent and shows the email address and phone number.
+
+## Hosting
+
+GitHub Pages, from the `static` branch and its `/docs` folder. After any change run `npm run build`, then commit `docs/` too. The address is `base` in `vite.config.ts`: the repository name, or `/` with a domain of its own.
 
 ## Before going live
 
-- Review the service copy and the privacy notice.
-- Decide how enquiries reach you (email needs SMTP details) and back up `data/`.
-- Put a per-IP rate limit and HTTPS in front of the server. The built-in limit is shared by all visitors.
+Use `main` on a Node host, so enquiries arrive.

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useSearchParams } from "react-router";
 import { groups, type Service, services } from "./content";
+import { useChoices } from "./lib/choices";
 import { Link } from "./link";
 
 /** The services, by the problem a client arrives with. */
@@ -27,7 +27,7 @@ export function ServicePicker() {
 
 /** What one service covers. Ticked parts travel into the enquiry form, and stay in the address so Back finds them again. */
 export function OfferPicker({ service }: { service: Service }) {
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useChoices();
   const chosen = params.get("parts")?.split("-") ?? [];
   const picked = service.offers.map((_, i) => i).filter((i) => chosen.includes(String(i)));
   const toggle = (i: number) => {

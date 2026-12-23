@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
-import { data, Form, useNavigation, useSearchParams } from "react-router";
+import { Form, useNavigation } from "react-router";
 import type { Route } from "./+types/contacts";
 import { services, site } from "~/content";
-import { overLimit, saveEnquiry } from "~/lib/enquiries.server";
+import { useChoices } from "~/lib/choices";
 import { type EnquiryErrors, limits, parseEnquiry, timings } from "~/lib/enquiry";
 import { pageMeta } from "~/lib/meta";
 import { Link } from "~/link";
@@ -10,30 +10,14 @@ import { Link } from "~/link";
 export const meta = () =>
   pageMeta("Contact us", "Tell Chandika Innov about your project. Send a message, call or email our team in Punjab, India.", "/contacts");
 
-const MAX_BODY = 64 * 1024;
-
-export async function action({ request }: Route.ActionArgs) {
-  const size = Number(request.headers.get("content-length") ?? NaN);
-  if (!(size <= MAX_BODY)) throw data(null, { status: 413 });
-
-  const form = await request.formData();
-  const { values, errors } = parseEnquiry(form);
-  // Honeypot: people never see this field, so only bots fill it in. Pretend it worked.
-  if (form.get("website")) return { sent: true as const, reference: null };
-  if (errors) return data({ sent: false as const, values, errors, problem: null }, { status: 400 });
-
-  const failed = (problem: string, status: number) => data({ sent: false as const, values, errors: {}, problem }, { status });
-  if (overLimit()) return failed("We are receiving too many messages right now. Wait a minute, then send it again.", 429);
-  try {
-    return { sent: true as const, reference: await saveEnquiry(values) };
-  } catch (error) {
-    console.error("Could not save enquiry", error);
-    return failed(`Your message was not saved. Try again, or email ${site.email}.`, 500);
-  }
+/** The static site has no server: the form checks what was typed, then says that nothing was sent. */
+export async function clientAction({ request }: Route.ClientActionArgs) {
+  const { values, errors } = parseEnquiry(await request.formData());
+  return errors ? { sent: false as const, values, errors } : { sent: true as const };
 }
 
 export default function Contacts({ actionData }: Route.ComponentProps) {
-  const [params] = useSearchParams();
+  const [params] = useChoices();
   const sending = useNavigation().state === "submitting";
   const form = useRef<HTMLFormElement>(null);
   const status = useRef<HTMLDivElement>(null);
@@ -88,14 +72,13 @@ export default function Contacts({ actionData }: Route.ComponentProps) {
 
       {actionData?.sent ? (
         <div className="panel" ref={status} tabIndex={-1} role="status">
-          <h2>Message received</h2>
-          <p>Thank you. We reply to every enquiry, at the email address you gave us.</p>
-          {actionData.reference && <p>Your reference is <strong>{actionData.reference}</strong>. Quote it if you call or email us.</p>}
+          <h2>This message was not sent</h2>
+          <p>This is a preview of our website, and its form does not send messages yet. Please email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={site.phoneHref}>{site.phone}</a> instead.</p>
           <p><Link to="/services">See our services</Link></p>
         </div>
       ) : (
         <Form method="post" viewTransition className="panel" ref={form} noValidate aria-label="Project enquiry" key={params.toString()}>
-          <div ref={status} tabIndex={-1} role="alert">{failed?.problem && <p className="error">{failed.problem}</p>}</div>
+          <div ref={status} tabIndex={-1} role="alert" />
           <div>
             <label htmlFor="name">Your name</label>
             <input {...field("name")} required maxLength={limits.name} autoComplete="name" />
