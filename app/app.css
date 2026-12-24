@@ -3,7 +3,7 @@
   --ink: #162b3e; /* brand deep navy */
   --teal: #048f8f; /* brand teal: shapes and large type only, too light for small text */
   --teal-text: #036b6c;
-  --mark: #a9ebe2; /* the highlighter used on the desk papers */
+  --mark: #a9ebe2; /* the highlighter used in the drawings */
   /* Small accents only, never text or whole surfaces. In order they stand for Build, Modernize and Run. */
   --coral: #ee6a4f;
   --sun: #f2b632;
@@ -11,7 +11,7 @@
   --body: #41535f;
   --tint: #eff4f4;
   --rule: #d3dddf;
-  --display: "Bodoni Moda Variable", "Bodoni MT", Didot, serif;
+  --display: "Archivo Variable", "Arial", sans-serif; /* used slightly wide, see h1 */
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --edge: max(var(--gutter), (100vw - 92rem) / 2 + var(--gutter)); /* where .wrap starts, for full-width scenes */
   --space: clamp(4.5rem, 9vw, 8.5rem);
@@ -26,7 +26,7 @@ body { margin: 0; color: var(--body); font: 450 1.0625rem/1.65 "Montserrat Varia
 h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 img, canvas { display: block; }
-h1, h2 { color: var(--ink); font-family: var(--display); font-style: italic; font-weight: 500; font-variation-settings: "opsz" 11; /* a sturdier cut: finer ones lose the thin strokes, and 45% reads as 15% */ letter-spacing: -0.015em; text-wrap: balance; }
+h1, h2 { color: var(--ink); font-family: var(--display); font-weight: 640; font-stretch: 112%; letter-spacing: -0.025em; text-wrap: balance; }
 h1 { font-size: clamp(2.7rem, 5vw, 5rem); line-height: 1.05; }
 h2 { font-size: clamp(2.1rem, 3.5vw, 3.4rem); line-height: 1.12; }
 h3, dt { color: var(--ink); font-size: 1.1875rem; font-weight: 650; line-height: 1.35; }
@@ -40,9 +40,9 @@ h1:focus { outline: none; }
 .band { padding-block: var(--space); }
 .tint { background: var(--tint); }
 .dark { background: var(--navy); color: #c9d8de; }
-.dark :is(h1, h2, h3), .desk :is(h1, h2) { color: #fff; }
-.dark a:not(.button), .desk-words a:not(.button) { color: var(--mark); }
-:is(.dark, .desk) :focus-visible { outline-color: var(--mark); }
+.dark :is(h1, h2, h3), .opening :is(h1, h2) { color: #fff; }
+.dark a:not(.button), .opening-words a:not(.button) { color: var(--mark); }
+:is(.dark, .opening) :focus-visible { outline-color: var(--mark); }
 .lead { max-width: 40rem; margin-top: 1.25rem; font-size: clamp(1.0625rem, 1.3vw, 1.2rem); }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 6vw, 6rem); }
 .split > .lead { margin-top: 0.5rem; }
@@ -53,8 +53,8 @@ h1:focus { outline: none; }
 
 .button { display: inline-block; padding: 0.95rem 1.6rem; border: 0; border-radius: 0.375rem; background: var(--teal-text); color: #fff; font: inherit; font-weight: 650; line-height: 1.3; text-decoration: none; cursor: pointer; transition: background 0.15s; }
 .button:hover { background: #02514f; }
-:is(.dark, .desk, .start) .button { background: #fff; color: var(--ink); }
-:is(.dark, .desk, .start) .button:hover { background: var(--mark); }
+:is(.dark, .opening, .start) .button { background: #fff; color: var(--ink); }
+:is(.dark, .opening, .start) .button:hover { background: var(--mark); }
 .button:disabled { opacity: 0.65; cursor: progress; }
 
 /* Header: a floating bar. White with the colour logo, except at the very top of a page that opens dark, where it is clear. */
@@ -64,7 +64,7 @@ h1:focus { outline: none; }
 .logo img { grid-area: 1 / 1; width: 14.25rem; height: auto; transition: opacity 0.2s; } /* brand guide: never below 220px */
 .logo img + img { opacity: 0; }
 .nav-wide { display: flex; align-items: center; gap: clamp(1.1rem, 2.2vw, 2.25rem); }
-/* The marker from the desk papers strokes the page you are on, and the one you point at. */
+/* The marker strokes the page you are on, and the one you point at. */
 .nav-link { padding: 0.35rem 0.15rem; border: 0; background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 74% / 0 var(--swipe); color: inherit; font: inherit; font-size: 1rem; font-weight: 600; line-height: 1.5; text-decoration: none; cursor: pointer; transition: background-size 0.25s; }
 .nav-link:is(:hover, [aria-current], .active), .nav-wide > :has(:popover-open) > .nav-link { background-size: 100% var(--swipe); }
 .nav-link[popovertarget]::after { content: ""; display: inline-block; width: 0.42em; height: 0.42em; margin: 0 0.15em 0.2em 0.5em; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate 0.2s, translate 0.2s; }
@@ -72,7 +72,7 @@ h1:focus { outline: none; }
 .site-header .button { padding: 0.65rem 1.2rem; font-size: 1rem; }
 .nav-small { display: none; }
 
-.js:has(#main > :is(.dark, .desk):first-child):not(:has(.menu:popover-open)) .site-header:not([data-scrolled]) {
+.js:has(#main > :is(.dark, .opening):first-child):not(:has(.menu:popover-open)) .site-header:not([data-scrolled]) {
   --swipe: 3px; top: 0; height: var(--header); background: transparent; box-shadow: none; color: #fff;
   .logo img { opacity: 0; }
   .logo img + img { opacity: 1; }
@@ -84,7 +84,7 @@ h1:focus { outline: none; }
 
 .menu { top: 5.25rem; width: auto; height: fit-content; max-height: calc(100dvh - 6rem); margin: 0; padding: 0; border: 0; color: var(--body); overflow-y: auto; }
 .menu ul { margin-top: 0.5rem; }
-.menu .group { color: var(--teal-text); font: italic 500 1.6rem/1.2 var(--display); font-variation-settings: "opsz" 11; }
+.menu .group { color: var(--teal-text); font: 600 1.6rem/1.2 var(--display); font-stretch: 108%; letter-spacing: -0.015em; }
 .menu li a { display: block; margin-inline: -0.75rem; padding: 0.6rem 0.75rem; border-radius: 0.5rem; color: var(--body); line-height: 1.4; text-decoration: none; }
 .menu li a:is(:hover, .active) { background: var(--tint); }
 .menu li strong { display: block; color: var(--ink); font-size: 1rem; font-weight: 650; }
@@ -136,8 +136,8 @@ h1:focus { outline: none; }
 
 /* Watermark: the company emblem, faint, on every coloured surface. White on the dark ones, teal on the pale ones.
    One supplied file gives the outline; the strength is --faint. */
-:is(.dark, .start, .tint, .panel, .desk-stage, .site-footer) { position: relative; isolation: isolate; overflow: clip; }
-:is(.dark, .start, .tint, .panel, .desk-stage, .site-footer)::before {
+:is(.dark, .start, .tint, .panel, .opening-stage, .site-footer) { position: relative; isolation: isolate; overflow: clip; }
+:is(.dark, .start, .tint, .panel, .opening-stage, .site-footer)::before {
   --size: clamp(24rem, 42vw, 40rem); --faint: 0.075;
   content: ""; position: absolute; z-index: -1; top: 50%; right: calc(var(--size) * -0.12); width: var(--size); aspect-ratio: 1; translate: 0 -50%;
   background: #fff; opacity: var(--faint); pointer-events: none;
@@ -145,7 +145,7 @@ h1:focus { outline: none; }
 }
 :is(.tint, .panel, .site-footer)::before { right: auto; left: calc(var(--size) * -0.18); background: var(--teal); }
 /* Page openings share one place, so the emblem stands still while pages change. */
-:is(.service-head, .desk-stage)::before { --size: clamp(26rem, 58vw, 58rem); top: min(26rem, 52vh); right: auto; left: calc(var(--size) * -0.14); }
+:is(.service-head, .opening-stage)::before { --size: clamp(26rem, 58vw, 58rem); top: min(26rem, 52vh); right: auto; left: calc(var(--size) * -0.14); }
 
 /* Accents: in any set of three, each member has its own colour. */
 :is(.problems > section, .cover > div, .menu div, .signs li, .promises li):nth-of-type(3n + 1), .quotes figure:nth-of-type(3n + 2) { --accent: var(--coral); }
@@ -194,80 +194,79 @@ mark { background: linear-gradient(var(--sun), var(--sun)) no-repeat 0 80% / 100
   ::view-transition-old(*) { display: none; }
 }
 
-/* The desk: words left, the desk right. Without scripts, width or motion it reads as an ordinary page. */
-.desk { background: var(--navy); color: #d5e2e6; }
-.desk-view { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; padding: calc(var(--header) + clamp(2.5rem, 6vw, 5rem)) var(--gutter) clamp(2.5rem, 6vw, 5rem); }
-.desk canvas, .desk-notes { display: none; }
-.desk-still { margin-inline: calc(-1 * var(--gutter)); }
-.desk-still img { width: 100%; height: auto; }
-.desk-words { display: contents; }
-.desk-words > :nth-child(1) { order: -1; }
-.desk-words > :nth-child(2) { display: none; } /* describes the moving desk, so it needs the moving desk */
-.desk-words p:not(.actions) { max-width: 31rem; margin-top: 1.25rem; font-size: clamp(1.0625rem, 1.3vw, 1.2rem); }
+/* The opening: words left, the 3D board right. Without scripts, width or motion it reads as an ordinary page. */
+.opening { background: var(--navy); color: #d5e2e6; }
+.opening h1 { font-size: clamp(2.6rem, 4.1vw, 4.4rem); }
+.opening-view { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; padding: calc(var(--header) + clamp(2.5rem, 6vw, 5rem)) var(--gutter) clamp(2.5rem, 6vw, 5rem); }
+.opening canvas { display: none; }
+.opening-still { margin-inline: calc(-1 * var(--gutter)); }
+.opening-still img { width: 100%; height: auto; max-height: 44rem; object-fit: cover; mask: linear-gradient(transparent, #000 16% 86%, transparent); }
+.opening-words { display: contents; }
+.opening-words > :nth-child(1) { order: -1; }
+.opening-words > :nth-child(2) { display: none; } /* describes the moving board, so it needs the moving board */
+.opening-words p:not(.actions) { max-width: 31rem; margin-top: 1.25rem; font-size: clamp(1.0625rem, 1.3vw, 1.2rem); }
 .proof { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem clamp(1.5rem, 3.5vw, 3.5rem); padding: 1.35rem var(--edge); background: #fff; color: var(--body); font-size: 0.975rem; }
 .proof a:not(.button) { color: var(--ink); font-weight: 650; text-decoration: none; }
 .proof a:hover { text-decoration: underline; }
 
 @media (min-width: 60rem) and (min-height: 34rem) and (prefers-reduced-motion: no-preference) {
-  .js .desk { height: 300vh; }
-  .js .desk-stage { position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; padding-top: var(--header); overflow: hidden; }
-  .js .desk-stage::before { z-index: 1; } /* over the 3D picture, under the words */
-  .js .desk-view { display: block; flex: 1; min-height: 0; padding: 0; }
-  .js .desk-still, .js .desk canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; margin: 0; }
-  .js .desk-still img { height: 100%; object-fit: cover; }
-  .js .desk canvas { top: calc(-1 * var(--header)); height: calc(100% + var(--header)); opacity: 0; transition: opacity 0.5s; }
-  .js .desk canvas[data-ready] { opacity: 1; }
+  .js .opening { --night: 11 29 44; height: 250vh; background: rgb(var(--night)); }
+  .js .opening-stage { position: sticky; top: 0; display: flex; flex-direction: column; height: 100vh; padding-top: var(--header); overflow: hidden; }
+  .js .opening-stage::before { display: none; } /* the emblem is on the processor */
+  .js .opening-view { display: block; flex: 1; min-height: 0; padding: 0; }
+  .js .opening-still, .js .opening canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; margin: 0; }
+  .js .opening-still img { height: 100%; max-height: none; mask: none; }
+  .js .opening canvas { top: calc(-1 * var(--header)); height: calc(100% + var(--header)); opacity: 0; transition: opacity 0.5s; }
+  .js .opening canvas[data-ready] { opacity: 1; }
+  .js .opening-view:not(:has(canvas[data-failed])) .opening-still { visibility: hidden; } /* the live scene lights up by itself; the still would show through it */
   /* A quiet area for the words, whatever lies behind them */
-  .js .desk-view::after { content: ""; position: absolute; inset: calc(-1 * var(--header)) 0 0; background: linear-gradient(90deg, var(--navy) 6%, rgb(14 34 51 / 0.8) 20%, rgb(14 34 51 / 0.35) 33%, transparent 43%); pointer-events: none; }
-  .js .desk-words > div { display: block; position: absolute; left: var(--edge); top: 50%; z-index: 2; width: min(34vw, 36rem, 43vw - var(--edge) + 2rem); transform: translateY(-50%); opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0s 0.25s; }
-  .js .desk[data-step="0"] .desk-words > :nth-child(1), .js .desk[data-step="1"] .desk-words > :nth-child(2), .js .desk[data-step="2"] .desk-words > :nth-child(3) { opacity: 1; visibility: visible; transition: opacity 0.4s 0.2s; }
+  .js .opening-view::after { content: ""; position: absolute; inset: calc(-1 * var(--header)) 0 0; background: linear-gradient(90deg, rgb(var(--night)) calc(var(--edge) + 21vw), rgb(var(--night) / 0.86) calc(var(--edge) + 33vw), rgb(var(--night) / 0.45) calc(var(--edge) + 41vw), transparent calc(var(--edge) + 51vw)); pointer-events: none; }
+  .js .opening-words > div { display: block; position: absolute; left: var(--edge); top: 50%; z-index: 2; width: min(34vw, 36rem, 43vw - var(--edge) + 2rem); transform: translateY(-50%); opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0s 0.25s; }
+  .js .opening-words > .hero { width: min(38vw, 40rem); }
+  .js .opening[data-step="0"] .opening-words > :nth-child(1), .js .opening[data-step="1"] .opening-words > :nth-child(2), .js .opening[data-step="2"] .opening-words > :nth-child(3) { opacity: 1; visibility: visible; transition: opacity 0.4s 0.2s; }
 
-  .js .desk-notes { position: absolute; inset: 0; z-index: 1; display: block; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
-  .js .desk[data-stage="labels"] .desk-notes { opacity: 1; transition-delay: 0.25s; }
-  .desk-notes span { position: absolute; left: 0; top: 0; }
-  .desk-notes span::before { content: ""; position: absolute; width: 0.9rem; height: 0.9rem; margin: -0.45rem 0; border: 3px solid #fff; border-radius: 50%; background: var(--teal); }
-  .desk-notes b { position: absolute; left: 1.2rem; top: 0; transform: translateY(-50%); padding: 0.35rem 0.7rem; border-radius: 0.25rem; background: #fff; box-shadow: 0 0.5rem 1.25rem rgb(6 18 28 / 0.35); color: var(--ink); font-size: 0.9375rem; font-weight: 600; line-height: 1.3; white-space: nowrap; }
-  .desk-notes :is([data-tag="steps"], [data-tag="feedback"]) b { transform: translateY(-80%); } /* clear of the headings beside them */
-  @media (max-width: 80rem) { .desk-notes b { left: 1rem; padding: 0.25rem 0.5rem; font-size: 0.8125rem; } }
-
-  .js .desk-screen { position: absolute; right: clamp(2.5rem, 7vw, 8rem); top: calc(50% + 1.75rem); z-index: 2; width: min(42vw, 42rem); transform: translateY(calc(-50% + 3rem)); opacity: 0; visibility: hidden; transition: opacity 0.3s, transform 0.3s, visibility 0s 0.3s; }
-  .js .desk[data-stage="card"] .desk-screen { transform: translateY(-50%); opacity: 1; visibility: visible; transition: opacity 0.45s 0.25s, transform 0.6s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .js .desk-screen .problem { font-size: clamp(1.2rem, 1.5vw, 1.5rem); }
+  .js .opening-card { position: absolute; right: clamp(2.5rem, 7vw, 8rem); top: calc(50% + 1.75rem); z-index: 2; width: min(42vw, 42rem); transform: translateY(calc(-50% + 3rem)); opacity: 0; visibility: hidden; transition: opacity 0.3s, transform 0.3s, visibility 0s 0.3s; }
+  .js .opening[data-card] .opening-card { transform: translateY(-50%); opacity: 1; visibility: visible; transition: opacity 0.45s 0.25s, transform 0.6s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
 }
-/* Short laptops: a smaller, lower card, so the whole clip fits above it */
+/* Short laptops: a smaller card, so the processor shows around it */
 @media (min-width: 60rem) and (min-height: 34rem) and (max-height: 48rem) and (prefers-reduced-motion: no-preference) {
-  .js .desk-screen { top: calc(50% + 5rem); }
-  .js .desk-screen .screen-tabs button { padding-block: 0.7rem; }
-  .js .desk-screen li > a { padding-block: 0.65rem; }
-  .js .desk-screen .problem { margin: 0; }
+  .opening h1 { font-size: clamp(2.6rem, 3.8vw, 3.2rem); }
+  .picker-tabs button { padding-block: 0.7rem; }
+  .picker li > a { padding-block: 0.75rem; }
 }
 
-/* Service pickers */
-.screen { overflow: hidden; border-radius: 0.625rem; background: #fff; box-shadow: 0 0 0 1px rgb(14 34 51 / 0.1), 0 1.5rem 4rem rgb(6 18 28 / 0.28); color: var(--body); font-size: 1rem; }
-.screen-tabs { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--rule); }
-.screen-tabs button { padding: 1.1rem 0.5rem; border: 0; background: none; color: var(--body); font: inherit; font-size: 1.125rem; font-weight: 600; cursor: pointer; transition: color 0.25s; }
-.screen-tabs button:hover { color: var(--teal-text); }
-.screen-tabs [aria-pressed="true"] { color: var(--ink); }
-/* One marker for all three tabs: it slides to the chosen one and takes its colour. */
-.screen-tabs::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 0; width: calc(100% / 3); background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 100% / 100% 3px var(--tint); transition: translate 0.4s cubic-bezier(0.3, 0.7, 0.2, 1), --marker 0.4s; }
-.screen-tabs { isolation: isolate; --marker: var(--coral); }
-.screen-tabs:has(:nth-child(2)[aria-pressed="true"]) { --marker: var(--sun); &::before { translate: 100%; } }
-.screen-tabs:has(:nth-child(3)[aria-pressed="true"]) { --marker: var(--violet); &::before { translate: 200%; } }
-.screen-tabs button:focus-visible { outline-offset: -4px; outline-color: var(--teal); }
-.screen-lists { display: grid; }
+/* The service picker in the opening: dark glass with chips like those on the board */
+.picker { --glow: 25 195 189; padding: 0.625rem; border-radius: 0.875rem; background: rgb(6 20 31 / 0.8); box-shadow: inset 0 0 0 1px rgb(var(--glow) / 0.35); font-size: 1rem; }
+.picker-tabs { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 0.5rem; background: rgb(169 235 226 / 0.07); --marker: var(--coral); }
+.picker-tabs button { padding: 0.95rem 0.5rem; border: 0; background: none; color: #b9cdd4; font: inherit; font-size: 1.0625rem; font-weight: 600; cursor: pointer; transition: color 0.25s; }
+.picker-tabs button:is(:hover, [aria-pressed="true"]) { color: #fff; }
+.picker-tabs button:focus-visible { outline-offset: -4px; }
+/* One light for all three tabs: it slides to the chosen one and takes its colour. */
+.picker-tabs::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 0; width: calc(100% / 3); border-radius: 0.5rem; background: linear-gradient(var(--marker), var(--marker)) no-repeat 50% 100% / 2.5rem 3px rgb(169 235 226 / 0.15); transition: translate 0.4s cubic-bezier(0.3, 0.7, 0.2, 1), --marker 0.4s; }
+.picker-tabs:has(:nth-child(2)[aria-pressed="true"]) { --marker: var(--sun); &::before { translate: 100%; } }
+.picker-tabs:has(:nth-child(3)[aria-pressed="true"]) { --marker: #a48fdd; &::before { translate: 200%; } }
+.picker-lists { display: grid; margin-top: 0.5rem; }
 /* The old list leaves quickly, then the new one glides in from the side its tab is on. */
-.screen-lists ul { grid-area: 1 / 1; visibility: hidden; opacity: 0; translate: -1.75rem; transition: opacity 0.12s, translate 0.3s, visibility 0s 0.12s; }
-.screen-lists [data-open] ~ ul { translate: 1.75rem; }
-.screen-lists [data-open] { visibility: inherit; opacity: 1; translate: 0; transition: opacity 0.3s 0.08s, translate 0.45s 0.04s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s; }
-@media (prefers-reduced-motion: reduce) { .screen-lists ul, .screen-tabs button, .screen-tabs::before { transition: none !important; } }
-.screen .problem { display: block; margin-bottom: 0.2rem; }
-.screen a:hover .problem { text-decoration: underline 0.45em var(--mark); text-underline-offset: -0.2em; text-decoration-skip-ink: none; }
+.picker-lists ul { --accent: var(--coral); grid-area: 1 / 1; display: grid; gap: 0.5rem; visibility: hidden; opacity: 0; translate: -1.75rem; transition: opacity 0.12s, translate 0.3s, visibility 0s 0.12s; }
+.picker-lists ul:nth-child(2) { --accent: var(--sun); }
+.picker-lists ul:nth-child(3) { --accent: #a48fdd; }
+.picker-lists [data-open] ~ ul { translate: 1.75rem; }
+.picker-lists [data-open] { visibility: inherit; opacity: 1; translate: 0; transition: opacity 0.3s 0.08s, translate 0.45s 0.04s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s; }
+.picker li > a { position: relative; display: flex; align-items: center; gap: 1.1rem; height: 100%; padding: 1.1rem 3.5rem 1.1rem 1.1rem; border-radius: 0.5rem; background: linear-gradient(135deg, rgb(169 235 226 / 0.17), rgb(169 235 226 / 0.05) 60%) #0c2737; box-shadow: inset 0 0 0 1px rgb(var(--glow) / 0.28); text-decoration: none; transition: box-shadow 0.2s; }
+.picker li > a::after { content: ""; position: absolute; top: 1rem; right: 1rem; width: 1.5rem; height: 0.3rem; border-radius: 1rem; background: var(--accent); }
+.picker li > a:hover { box-shadow: inset 0 0 0 1.5px rgb(var(--glow)), 0 0 1.5rem rgb(var(--glow) / 0.3); }
+.picker svg { flex: none; width: 2.25rem; fill: none; stroke: var(--mark); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.picker .problem { display: block; margin-bottom: 0.2rem; color: #fff; font-size: clamp(1.1rem, 1.35vw, 1.35rem); }
+.picker strong { display: block; color: var(--mark); font-size: 1rem; font-weight: 600; line-height: 1.35; }
+@media (prefers-reduced-motion: reduce) { .picker-lists ul, .picker-tabs button, .picker-tabs::before, .picker li > a { transition: none !important; } }
+
+/* The parts of one service */
+.screen { overflow: hidden; border-radius: 0.625rem; background: #fff; box-shadow: 0 0 0 1px rgb(14 34 51 / 0.1), 0 1.5rem 4rem rgb(6 18 28 / 0.28); color: var(--body); font-size: 1rem; }
 .screen li + li { border-top: 1px solid var(--rule); }
-.screen :is(li > a, label) { display: block; padding: 1.1rem 1.5rem; color: var(--body); font-weight: 450; text-decoration: none; cursor: pointer; }
+.screen label { display: block; padding: 1.1rem 1.5rem; color: var(--body); font-weight: 450; text-decoration: none; cursor: pointer; }
 .screen li > label { display: flex; gap: 1rem; margin: 0; }
-.screen :is(li > a, label):hover { background: var(--tint); }
+.screen label:hover { background: var(--tint); }
 .screen li strong { display: block; color: var(--ink); font-size: 1.125rem; font-weight: 650; }
-.screen li > a strong { color: var(--teal-text); }
 .screen li span { text-wrap: pretty; }
 .screen input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0.15rem 0 0; accent-color: var(--teal-text); }
 .screen label:has(:checked) { background: var(--tint); }
@@ -282,7 +281,7 @@ mark { background: linear-gradient(var(--sun), var(--sun)) no-repeat 0 80% / 100
 .problems a { display: grid; grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 1.75rem; padding-block: 1.25rem; color: inherit; text-decoration: none; }
 .problems img, .related img { background: radial-gradient(#1a4a62, #11324a); }
 .problems img { width: 100%; height: 7.5rem; object-fit: cover; border-radius: 0.375rem; }
-.problem { color: var(--ink); font: italic 500 clamp(1.4rem, 1.9vw, 1.8rem)/1.2 var(--display); font-variation-settings: "opsz" 11; }
+.problem { color: var(--ink); font: 600 clamp(1.4rem, 1.9vw, 1.8rem)/1.2 var(--display); font-stretch: 108%; letter-spacing: -0.015em; }
 .answer strong { display: block; color: var(--teal-text); font-weight: 650; }
 .problems a:hover .problem { text-decoration: underline 0.45em var(--mark); text-underline-offset: -0.2em; text-decoration-skip-ink: none; }
 .problems a:hover .answer strong { text-decoration: underline; }
@@ -291,14 +290,14 @@ mark { background: linear-gradient(var(--sun), var(--sun)) no-repeat 0 80% / 100
 .quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 4rem); margin-top: clamp(2.5rem, 4vw, 3.5rem); }
 .quotes h3 { margin-bottom: 0.75rem; color: var(--teal-text); }
 .quotes figure:first-child { grid-column: 1 / -1; }
-.quotes figure:first-child p { max-width: 27em; color: var(--ink); font: italic 500 clamp(1.7rem, 2.9vw, 2.8rem)/1.25 var(--display); font-variation-settings: "opsz" 11; }
+.quotes figure:first-child p { max-width: 27em; color: var(--ink); font: 600 clamp(1.7rem, 2.9vw, 2.8rem)/1.25 var(--display); font-stretch: 108%; letter-spacing: -0.015em; }
 /* A rule that starts in colour separates the quotes */
 .quotes figure:not(:first-child) { padding-top: 1.5rem; background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / 3rem 3px, linear-gradient(var(--rule), var(--rule)) no-repeat 0 1px / 100% 1px; }
 .quotes figcaption { margin-top: 1rem; color: var(--ink); font-weight: 650; }
 .quotes-full { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
 .quotes-full figure:not(:first-child) h3 { grid-row: 1 / span 2; text-wrap: balance; }
 .quotes-full figure:not(:first-child) { grid-template-rows: auto 1fr; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0.5rem clamp(2rem, 5vw, 5rem); padding-top: 2.5rem; }
-.quotes-full figure:not(:first-child) h3 { color: var(--ink); font: italic 500 clamp(1.5rem, 2.1vw, 2rem)/1.2 var(--display); font-variation-settings: "opsz" 11; }
+.quotes-full figure:not(:first-child) h3 { color: var(--ink); font: 600 clamp(1.5rem, 2.1vw, 2rem)/1.2 var(--display); font-stretch: 108%; letter-spacing: -0.015em; }
 .quotes-full figure:not(:first-child) :is(blockquote, figcaption) { grid-column: 2; max-width: 44rem; }
 .quotes-full figure:not(:first-child) blockquote { grid-row: 1; }
 .quotes-full figure:not(:first-child) figcaption { margin-top: 0.5rem; }
@@ -308,7 +307,7 @@ mark { background: linear-gradient(var(--sun), var(--sun)) no-repeat 0 80% / 100
 .process { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2.5rem, 4vw, 4rem); margin-top: clamp(2.5rem, 5vw, 4rem); counter-reset: step; }
 .page-head + .band .process { margin-top: 0; }
 .process li { counter-increment: step; }
-.process li::before { content: counter(step); display: block; margin-bottom: 0.75rem; color: var(--teal); font: italic 500 3.5rem/1 var(--display); font-variation-settings: "opsz" 11; }
+.process li::before { content: counter(step); display: block; margin-bottom: 0.75rem; color: var(--teal); font: 600 3.5rem/1 var(--display); font-stretch: 108%; letter-spacing: -0.015em; }
 .process p, .promises p { margin-top: 0.5rem; }
 .visually-hidden + .process { margin-top: 0; }
 .process dl { display: grid; gap: 0.6rem; margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); }

@@ -13,7 +13,7 @@ const pictures: Record<string, string> = {
 /** The router fetches the next page's code when someone points at a link; this fetches its opening picture too. */
 const early = ({ to }: { to: LinkProps["to"] }) => {
   const fetchPicture = () => {
-    const src = to === "/" ? `/images/desk${innerWidth < 960 ? "-small" : ""}.webp` : pictures[String(to)];
+    const src = to === "/" ? `/images/hero${innerWidth < 960 ? "-small" : ""}.webp` : pictures[String(to)];
     if (src) new Image().src = src;
   };
   return { viewTransition: true, prefetch: "intent", onPointerOver: fetchPicture, onFocusCapture: fetchPicture } as const;

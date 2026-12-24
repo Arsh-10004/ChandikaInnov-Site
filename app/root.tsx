@@ -1,7 +1,7 @@
-import "@fontsource-variable/bodoni-moda/opsz-italic.css";
+import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/montserrat/wght.css";
 import "./app.css";
-import headlineFont from "@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-italic.woff2?url";
+import headlineFont from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
 import textFont from "@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url";
 
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
@@ -34,7 +34,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="theme-color" content="#0e2233" />
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        {/* The pinned desk only exists when scripts run. */}
+        {/* The pinned opening only exists when scripts run. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <Meta />
         <Links />

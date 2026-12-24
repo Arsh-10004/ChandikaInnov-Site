@@ -12,8 +12,6 @@ const port = 9477;
 const doc = (name, extra = {}) => ({ scene: "desk", size: [1200, 1000], show: { [name]: [0.3, 0.05, 0.001, 0.12], ...extra }, view: [[2.4, 4.85, 3.95], [3.0, 0, 0.42], 36] });
 const wideDoc = (name, extra = {}) => ({ ...doc(name, extra), view: [[2.4, 4.9, 4.0], [3.0, 0, 0.42], 36] });
 const stills = {
-  desk: { scene: "desk", size: [1920, 900], progress: 0 },
-  "desk-small": { scene: "desk", size: [1000, 900], progress: 0, view: [[3.0, 10.5, 11.2], [3.0, 0, 0.1], 32] },
   software: doc("software", { pen: [0.45, 0.06, 0.0065, 1.3] }),
   ai: doc("ai"),
   websites: doc("websites", { pen: [0.45, 0.06, 0.0065, 1.3] }),
@@ -31,6 +29,9 @@ for (const name of ["software", "ai", "websites", "laptop", "crm", "digitization
   const { view: [from, to, fov], ...rest } = stills[name];
   stills[`${name}-small`] = { ...rest, size: [640, 400], view: [from, to, fov * 0.92] };
 }
+// The opening of the home page: as it starts, and the whole board (cut: x, y, width, height) for phones and reduced motion.
+stills.hero = { scene: "hero", size: [1472, 826], progress: 0 };
+stills["hero-small"] = { scene: "hero", size: [1472, 700], progress: 1, cut: [705, 40, 735, 620] };
 const wanted = process.argv.slice(2);
 const list = Object.entries(stills).filter(([name]) => !wanted.length || wanted.includes(name));
 
@@ -60,8 +61,21 @@ try {
     if (needs.includes("desk")) { window.deskCanvas = make(); window.desk = await (await import("/app/desk/scene.ts")).createDesk(deskCanvas); window.docs = {}; for (const [name, make] of Object.entries((await import("/tools/documents.ts")).documents)) desk.world.add(docs[name] = make(desk.logos)); window.screens = { services: desk.screen.map }; for (const [name, make] of Object.entries((await import("/tools/documents.ts")).screens)) screens[name] = make(desk.logos); }
     if (needs.includes("mark")) { window.markCanvas = make(); window.mark = await (await import("/tools/mark.ts")).createMark(markCanvas); }
   })()`);
-  for (const [name, { scene, size, progress = 0, show = null, screen = "services", view }] of list) {
-    const data = await run(scene === "desk"
+  for (const [name, { scene, size, progress = 0, show = null, screen = "services", view, cut = [0, 0, ...size] }] of list) {
+    if (scene === "hero") {
+      await send("Emulation.setDeviceMetricsOverride", { width: 1472, height: 900, deviceScaleFactor: 1.5, mobile: false });
+      await run(`(async () => { if (window.hero) return; window.heroCanvas = document.createElement("canvas"); window.hero = await (await import("/app/hero/circuit.ts")).createCircuit(heroCanvas); })()`);
+    }
+    const data = await run(scene === "hero"
+      ? `(() => {
+          const [x, y, w, h] = ${JSON.stringify(cut)}, out = document.createElement("canvas");
+          hero.resize(${size}, { left: 0, top: 0, width: 600, height: 400 }, 0);
+          hero.frame(${progress}, 8, { x: 0, y: 0 });
+          const k = heroCanvas.width / ${size[0]};
+          Object.assign(out, { width: w * 1.4, height: h * 1.4 }).getContext("2d").drawImage(heroCanvas, x * k, y * k, w * k, h * k, 0, 0, out.width, out.height);
+          return out.toDataURL("image/webp", 0.85);
+        })()`
+      : scene === "desk"
       ? `(() => {
           const show = ${JSON.stringify(show)}, all = { ...docs, ...Object.fromEntries(Object.entries(desk.things).map(([k, t]) => [k, t.object])) };
           desk.screen.map = desk.screen.emissiveMap = screens.${screen};

@@ -1,4 +1,4 @@
-import { Desk } from "~/desk/desk";
+import { Hero } from "~/hero/hero";
 import { pageMeta } from "~/lib/meta";
 import { Link } from "~/link";
 import { Process, Promises, StartProject, Testimonials } from "~/sections";
@@ -13,7 +13,7 @@ export const meta = () =>
 export default function Home() {
   return (
     <>
-      <Desk />
+      <Hero />
       <section className="tint cut-foot">
         <div className="wrap band">
           <h2>In our clients’ words</h2>

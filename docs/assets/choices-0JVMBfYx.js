@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dl_DZoUm.js";import{G as t}from"./utils-B0n6XoUz.js";import{o as n}from"./link-BMEZ_cPa.js";var r=e(t(),1),i=new URLSearchParams,a=()=>()=>{};function o(){let[e,t]=n();return[r.useSyncExternalStore(a,()=>!0,()=>!1)?e:i,t]}export{o as t};

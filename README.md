@@ -22,9 +22,10 @@ npm run build      # writes the finished site to docs/
 | Floating bar, services panel, phone menu | `app/header.tsx` |
 | Movement between pages | "Page changes" in `app/app.css`, links and pictures in `app/link.tsx` |
 | Promises and questions | `promises`, `questions` in `app/content.ts` (only what the owner has agreed to) |
-| Home page desk: steps and labels | `app/desk/desk.tsx` |
-| 3D objects, positions, light, camera | `app/desk/scene.ts` |
-| Text printed on the 3D papers | `app/desk/papers.ts` |
+| Home page opening: words and steps | `app/hero/hero.tsx` |
+| 3D board: chips, positions, light, camera | `app/hero/circuit.ts`, `app/hero/stage.ts` |
+| Objects and light in the service pictures | `app/desk/scene.ts` |
+| Text printed on the papers in them | `app/desk/papers.ts` |
 | 3D logo sign | `tools/mark.ts` |
 | Logos | `public/brand/` (supplied artwork, do not redraw) |
 | Redirects from old WordPress addresses | `app/routes/catch-all.tsx`, `app/routes/service.tsx` |
@@ -35,9 +36,9 @@ Add an entry to `projects` in `app/content.ts` with the client's approval. The c
 
 ## 3D and pictures
 
-The home page opens on a live 3D desk. Its papers, screen and envelope are drawn from `app/content.ts` and the supplied logo, so they change with the site copy. It follows the scroll and only draws while something moves. Phones, short windows, reduced motion and browsers without WebGL get still pictures and the same words.
+The home page opens on a live 3D circuit board with one chip per service. The names on the chips come from `app/content.ts`, and it has places for nine services (`SPOTS` in `app/hero/circuit.ts`). It follows the scroll, stops when it is off screen and lowers its own sharpness on slow computers. Phones, short windows, reduced motion and browsers without WebGL get still pictures and the same words.
 
-The pictures in `public/images` are rendered from the same scenes. After changing a scene, run the dev server and `node tools/stills.mjs` (needs Edge or Chrome; set `BROWSER_PATH` if it is not found).
+The pictures in `public/images` are rendered from 3D scenes: the opening from `app/hero`, the service pictures from `app/desk` and `tools`. After changing a scene, run the dev server and `node tools/stills.mjs` (needs Edge or Chrome; set `BROWSER_PATH` if it is not found).
 
 The laptop, clipboard, stapler, pen and studio light come from Poly Haven (CC0, https://polyhaven.com/license): classic_laptop, clipboard, vintage_stapler, stationery_supplies, studio_small_08. Textures were resized, and makers' names on the laptop, stapler and clipboard removed. The logo sign is cut from the supplied monogram file. The brand guide does not allow effects on the logo; the owner approved this use. Everywhere else the logo is unaltered.
 
@@ -48,6 +49,10 @@ It says that nothing was sent and shows the email address and phone number.
 ## Hosting
 
 GitHub Pages, from the `static` branch and its `/docs` folder. After any change run `npm run build`, then commit `docs/` too. The address is `base` in `vite.config.ts`: the repository name, or `/` with a domain of its own.
+
+## Hosting
+
+It needs a Node host (GitHub Pages cannot run the contact form). Build with `npm ci --include=dev && npm run build`, start with `npm start`. Keep `data/` on a permanent disk, or enquiries are lost at every restart. The addresses the form accepts are in `react-router.config.ts`.
 
 ## Before going live
 
