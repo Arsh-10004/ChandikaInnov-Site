@@ -22,7 +22,7 @@ export async function loadLogos(): Promise<Logos> {
     load("/brand/logo-full-colour.svg"),
     load("/brand/logo-white.svg"),
     document.fonts.load('600 40px "Montserrat Variable"'),
-    document.fonts.load('italic 500 11px "Bodoni Moda Variable"'),
+    document.fonts.load('640 40px "Archivo Variable"'),
   ]);
   return { colour, white };
 }
@@ -62,16 +62,16 @@ export function block(x: Ctx, value: string, left: number, top: number, width: n
   return lines.length * size * 1.35;
 }
 
-/** The brand face. Drawn at 11px and scaled up, because larger sizes switch to a cut whose thin strokes vanish on the desk. */
+/** The headline face. */
 export function display(x: Ctx, value: string, left: number, top: number, size: number, color = INK, align: CanvasTextAlign = "left") {
   x.save();
-  x.translate(left, top);
-  x.scale(size / 11, size / 11);
-  x.font = 'italic 500 11px "Bodoni Moda Variable", serif';
+  x.font = `640 ${size * 0.86}px "Archivo Variable", sans-serif`;
+  x.fontStretch = "semi-expanded";
+  x.letterSpacing = `${size * -0.02}px`;
   x.fillStyle = color;
   x.textAlign = align;
-  x.fillText(value, 0, 0);
-  const width = (x.measureText(value).width * size) / 11;
+  x.fillText(value, left, top);
+  const { width } = x.measureText(value);
   x.restore();
   return width;
 }

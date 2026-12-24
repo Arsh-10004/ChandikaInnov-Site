@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.18"
+    "node": ">=22.18 <25"
   },
   "scripts": {
     "dev": "react-router dev",
@@ -13,7 +13,7 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@fontsource-variable/bodoni-moda": "^5.3.1",
+    "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/montserrat": "^5.3.1",
     "@react-router/node": "^8.5.5",
     "@react-router/serve": "^8.5.5",

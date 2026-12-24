@@ -1,22 +1,28 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router";
 import { groups, type Service, services } from "./content";
+import { icons } from "./icons";
 import { Link } from "./link";
 
-/** The services, by the problem a client arrives with. */
+/** The services, by the problem a client arrives with, as chips on the processor. */
 export function ServicePicker() {
   const [group, setGroup] = useState<(typeof groups)[number]>(groups[0]);
   return (
-    <div className="screen" role="group" aria-label="Choose your problem">
-      <div className="screen-tabs">
+    <div className="picker" role="group" aria-label="Choose your problem">
+      <div className="picker-tabs">
         {groups.map((g) => <button key={g.name} type="button" aria-pressed={g === group} onClick={() => setGroup(g)}>{g.name}</button>)}
       </div>
       {/* All three lists share one space, so the tabs stay where they are. */}
-      <div className="screen-lists">
+      <div className="picker-lists">
         {groups.map((g) => (
           <ul key={g.name} data-open={g === group || undefined}>
             {services.filter((s) => s.group === g.name).map((s) => (
-              <li key={s.slug}><Link to={`/services/${s.slug}`}><span className="problem">{s.problem}</span><strong>{s.name}</strong></Link></li>
+              <li key={s.slug}>
+                <Link to={`/services/${s.slug}`}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[s.slug]} /></svg>
+                  <span><span className="problem">{s.problem}</span><strong>{s.name}</strong></span>
+                </Link>
+              </li>
             ))}
           </ul>
         ))}
